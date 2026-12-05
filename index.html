@@ -545,4 +545,206 @@
         </div>
         <button type="button" class="read-more-btn" onclick="toggleStory('story-1', this)">পুরোটা পড়ুন</button>
   </article>
-  
+        <!-- গল্প ২ -->
+      <article class="story-card">
+        <div class="story-meta">
+          <span class="story-tag">ভাবনা ও অভিজ্ঞতা</span>
+          <span>•</span>
+          <span>পড়তে সময়: ২ মিনিট</span>
+        </div>
+        <h3>নতুন কিছু শেখার প্রথম দিনের অনুভূতি</h3>
+        <p class="story-excerpt">
+          প্রথমবার যখন কোনো নতুন কিছু শুরু করি, তখন মনে হয় পারব তো? কিন্তু একটু একটু করে এগোলে দেখবেন ভয় কেটে গিয়ে আত্মবিশ্বাস তৈরি হয়...
+        </p>
+        <div class="story-full" id="story-2">
+          <p>
+            প্রথমবার যখন কোনো নতুন কিছু শুরু করি, তখন মনে হয় পারব তো? কিন্তু একটু একটু করে এগোলে দেখবেন ভয় কেটে গিয়ে আত্মবিশ্বাস তৈরি হয়। ভুল হওয়াটা শুরুতে স্বাভাবিক—ভুল থেকেই আসল শেখাটা শুরু হয়।
+          </p>
+          <p>
+            তাই ছোট হোক বা বড়, নিজের আইডিয়াগুলোকে বাস্তবে রূপ দেওয়ার চেষ্টা চালিয়ে যাওয়াটাই সবচেয়ে জরুরি।
+          </p>
+        </div>
+        <button type="button" class="read-more-btn" onclick="toggleStory('story-2', this)">পুরোটা পড়ুন</button>
+      </article>
+
+      <!-- গল্প ৩ (নতুন লেখা যুক্ত করতে চাইলে এই ব্লকটি কপি করে নিচে বসান) -->
+      <article class="story-card">
+        <div class="story-meta">
+          <span class="story-tag">স্ক্রিপ্ট / নোট</span>
+          <span>•</span>
+          <span>পড়তে সময়: ১ মিনিট</span>
+        </div>
+        <h3>আমার পরবর্তী আইডিয়ার নোট</h3>
+        <p class="story-excerpt">
+          এখানে আপনি আপনার নতুন কোনো গল্প, স্ক্রিপ্ট বা বন্ধুদের জন্য বিশেষ কোনো বার্তা লিখে রাখতে পারেন...
+        </p>
+        <div class="story-full" id="story-3">
+          <p>
+            এই অংশটি আপনার নিজের লেখা দিয়ে বদলে নিন। চাইলে আরও নতুন গল্প বা স্ক্রিপ্ট যোগ করতে পারেন।
+          </p>
+        </div>
+        <button type="button" class="read-more-btn" onclick="toggleStory('story-3', this)">পুরোটা পড়ুন</button>
+      </article>
+    </section>
+
+    <!-- ==================== সেক্টর ২: ভিডিও গ্যালারি ==================== -->
+    <section id="sector-videos" class="sector">
+      <div class="welcome-card">
+        <span class="welcome-tag">🎬 ভিডিও গ্যালারি</span>
+        <h1>আমাদের পছন্দের ও বানানো ভিডিও</h1>
+        <p>নিচের ভিডিওগুলো দেখুন। আপনার নিজের YouTube ভিডিওর ID বসালে এখানে আপনার ভিডিও দেখা যাবে।</p>
+        <div class="quick-jump">
+          <button type="button" class="btn-light" onclick="switchSector('sector-stories')">← গল্প ও লেখায় ফিরুন</button>
+          <button type="button" class="btn-outline-light" onclick="switchSector('sector-apps')">📱 অ্যাপস সেক্টর →</button>
+        </div>
+      </div>
+
+      <!-- ভিডিও ১: নিচের src লিংকে dQw4w9WgXcQ এর জায়গায় নিজের YouTube ভিডিওর ID দিন -->
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            title="ভিডিও ১"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <h3>ভিডিও শিরোনাম ১ (নিজের মতো বদলে নিন)</h3>
+          <p>এই ভিডিওটি সম্পর্কে ছোট একটি বিবরণ এখানে লিখুন।</p>
+        </div>
+      </div>
+
+      <!-- ভিডিও ২ -->
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/jNQXAC9IVRw"
+            title="ভিডিও ২"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="video-info">
+          <h3>ভিডিও শিরোনাম ২ (নিজের মতো বদলে নিন)</h3>
+          <p>দ্বিতীয় ভিডিওটির সংক্ষিপ্ত বর্ণনা এখানে দিন।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== সেক্টর ৩: অ্যাপস ও ডাউনলোড গাইড ==================== -->
+    <section id="sector-apps" class="sector">
+      <div class="welcome-card">
+        <span class="welcome-tag">📱 অ্যাপস ও ডাউনলোড গাইড</span>
+        <h1>অ্যাপসের ছবি ও ডাউনলোড করার নিয়ম</h1>
+        <p>
+          এখানে অ্যাপসগুলোর ছবি এবং কীভাবে ডাউনলোড করতে হবে তার ধাপ দেওয়া আছে। ভবিষ্যতে যখন আমি নিজের অ্যাপ তৈরি করব,
+          তখন এখানেই সরাসরি APK ডাউনলোড লিংক যুক্ত করব।
+        </p>
+        <div class="quick-jump">
+          <button type="button" class="btn-light" onclick="switchSector('sector-stories')">← গল্প ও লেখায় ফিরুন</button>
+          <button type="button" class="btn-outline-light" onclick="switchSector('sector-videos')">🎬 ভিডিও গ্যালারি →</button>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <strong>📌 গুরুত্বপূর্ণ নোট:</strong> আপাতত এখানে অ্যাপসগুলোর ছবি ও ডাউনলোড প্রক্রিয়া বর্ণনা করা হয়েছে। নিজের তৈরি APK ফাইল প্রস্তুত হলে নিচের নির্দিষ্ট জায়গায় ডাউনলোড বাটন সক্রিয় করা হবে।
+      </div>
+
+      <!-- অ্যাপ কার্ড ১ -->
+      <div class="app-card">
+        <div class="app-header">
+          <!-- src-এ আপনার অ্যাপের ছবির লিংক দিন -->
+          <img
+            class="app-thumb"
+            src="https://via.placeholder.com/150/0f766e/ffffff?text=APP+1"
+            alt="অ্যাপ ১ এর ছবি"
+          />
+          <div class="app-title-group">
+            <h3>অ্যাপের নাম ১ (যেমন: দরকারি টুল বা গেম)</h3>
+            <p>ক্যাটাগরি: ইউটিলিটি • প্ল্যাটফর্ম: Android</p>
+          </div>
+        </div>
+
+        <div class="guide-steps">
+          <h4>ডাউনলোড ও ব্যবহারের প্রক্রিয়া:</h4>
+          <ol>
+            <li>প্রথমে আপনার ফোনের বিশ্বস্ত স্টোর বা নির্ধারিত সোর্স পেজে যান।</li>
+            <li>অ্যাপটির নাম সার্চ করে সঠিক আইকন ও ভার্সন যাচাই করুন।</li>
+            <li>Download / Install বাটনে চাপ দিয়ে ইনস্টল সম্পন্ন করুন।</li>
+            <li>প্রথমবার ওপেন করলে প্রয়োজনীয় অনুমতি (Permission) দিলে অ্যাপটি সঠিকভাবে কাজ করবে।</li>
+          </ol>
+        </div>
+
+        <!-- ভবিষ্যতে নিজের APK ফাইল যুক্ত করলে নিচের কমেন্ট তুলে বাটনটি ব্যবহার করবেন -->
+        <div class="future-apk-slot">
+          <em>ভবিষ্যতের নিজস্ব APK ডাউনলোড স্লট:</em> এখানে আপনার নিজের বানানো <code>.apk</code> ফাইলের লিংক বসানো যাবে।
+          <!--
+          <br />
+          <a href="your-app-name.apk" download class="apk-btn">⬇️ অ্যাপ ডাউনলোড করুন (APK)</a>
+          -->
+        </div>
+      </div>
+
+      <!-- অ্যাপ কার্ড ২ -->
+      <div class="app-card">
+        <div class="app-header">
+          <img
+            class="app-thumb"
+            src="https://via.placeholder.com/150/0369a1/ffffff?text=APP+2"
+            alt="অ্যাপ ২ এর ছবি"
+          />
+          <div class="app-title-group">
+            <h3>অ্যাপের নাম ২</h3>
+            <p>ক্যাটাগরি: বিনোদন / ক্রিয়েটিভিটি • প্ল্যাটফর্ম: Android</p>
+          </div>
+        </div>
+
+        <div class="guide-steps">
+          <h4>ডাউনলোড প্রক্রিয়ার বর্ণনা:</h4>
+          <ol>
+            <li>অ্যাপটির অফিশিয়াল পেজ বা নির্ধারিত লিংকে প্রবেশ করুন।</li>
+            <li>ফোনে পর্যাপ্ত স্টোরেজ আছে কি না দেখে নিন।</li>
+            <li>ফাইল ডাউনলোড হলে ইনস্টল করে ব্যবহার শুরু করুন।</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    বন্ধুদের সাথে শেয়ার করার জন্য তৈরি ব্যক্তিগত ওয়েবসাইট • সব সেক্টর এক ক্লিকেই বদলানো যায়।
+  </footer>
+
+  <script>
+    function switchSector(sectorId) {
+      const sectors = document.querySelectorAll('.sector');
+      sectors.forEach(sec => sec.classList.remove('active'));
+
+      const targetSec = document.getElementById(sectorId);
+      if (targetSec) {
+        targetSec.classList.add('active');
+      }
+
+      const buttons = document.querySelectorAll('.sector-btn');
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === sectorId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleStory(storyId, btnEl) {
+      const fullStory = document.getElementById(storyId);
+      if (!fullStory) return;
+
+      const isOpen = fullStory.classList.toggle('open');
+      btnEl.textContent = isOpen ? 'সংক্ষেপে দেখুন' : 'পুরোটা পড়ুন';
+    }
+  </script>
+</body>
+          </html>
+            
