@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমার সৃজনশীল — বন্ধুদের আড্ডা ও গল্পের ঠিকানা</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header & Sector Switcher */
+    header.site-header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sector-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sector-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      min-height: 54px;
+    }
+
+    .sector-btn span.icon {
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    .sector-btn:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .sector-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+    }
+
+    /* Sections */
+    .sector {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .sector.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Welcome Banner */
+    .welcome-card {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .welcome-card h1 {
+      font-size: 23px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      font-size: 15px;
+      opacity: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .quick-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-light:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .pill {
+      font-size: 12.5px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Story Cards */
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .story-tag {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .story-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .story-excerpt {
+      color: #334155;
+      font-size: 15.5px;
+    }
+
+    .story-full {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      color: var(--text);
+      font-size: 15.5px;
+    }
+
+    .story-full.open {
+      display: block;
+    }
+
+    .story-full p {
+      margin-bottom: 10px;
+    }
+
+    .read-more-btn {
+      margin-top: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .read-more-btn:hover {
+      background: #99f6e4;
+    }
+
+    /* Video Sector */
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      background: #0f172a;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-info {
+      padding: 16px 18px;
+    }
+
+    .video-info h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .video-info p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Apps & Guide Sector */
+    .notice-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .app-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .app-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #e2e8f0;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .app-title-group h3 {
+      font-size: 17.5px;
+      margin-bottom: 4px;
+    }
+
+    .app-title-group p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .guide-steps {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .guide-steps h4 {
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .guide-steps ol {
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+
+    .guide-steps li {
+      margin-bottom: 6px;
+    }
+
+    .future-apk-slot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .apk-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .apk-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    footer.site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 32px;
+      padding: 0 16px;
+    }
+
+    @media (max-width: 480px) {
+      .brand-title { font-size: 17px; }
+      .welcome-card h1 { font-size: 20px; }
+      .sector-btn { font-size: 13px; padding: 9px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-badge">আ</div>
+          <div>
+            <!-- এখানে আপনার সাইটের নাম পরিবর্তন করতে পারেন -->
+            <div class="brand-title">আমার সৃজনশীল</div>
+            <div class="brand-sub">বন্ধুদের জন্য বিশেষ ঠিকানা</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sector-nav" aria-label="মূল সেক্টরসমূহ">
+        <button type="button" class="sector-btn active" data-target="sector-stories" onclick="switchSector('sector-stories')">
+          <span class="icon">📖</span>
+          <span>গল্প ও লেখা</span>
+        </button>
+        <button type="button" class="sector-btn" data-target="sector-videos" onclick="switchSector('sector-videos')">
+          <span class="icon">🎬</span>
+          <span>ভিডিও গ্যালারি</span>
+        </button>
+        <button type="button" class="sector-btn" data-target="sector-apps" onclick="switchSector('sector-apps')">
+          <span class="icon">📱</span>
+          <span>অ্যাপস ও গাইড</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== সেক্টর ১: গল্প ও লেখালেখি ==================== -->
+    <section id="sector-stories" class="sector active">
+      <div class="welcome-card">
+        <span class="welcome-tag">👋 বন্ধুদের জন্য বিশেষ ওয়েবসাইট</span>
+        <!-- ওয়েলকাম শিরোনাম ও পরিচিতি নিজের মতো বদলে নিন -->
+        <h1>স্বাগতম আমার ব্যক্তিগত আড্ডা ও সৃজনশীল দুনিয়ায়!</h1>
+        <p>
+          এই জায়গাটি শুধুই আমার কাছের বন্ধুদের জন্য বানানো। এখানে তোমরা আমার লেখা ছোট গল্প পড়তে পারবে,
+          উপরের বাটনে ক্লিক করে ভিডিও দেখতে পারবে এবং দরকারি অ্যাপস ও ভবিষ্যতে আমার নিজের তৈরি অ্যাপস ডাউনলোড করতে পারবে।
+        </p>
+        <div class="quick-jump">
+          <button type="button" class="btn-light" onclick="switchSector('sector-videos')">🎬 ভিডিও দেখুন →</button>
+          <button type="button" class="btn-outline-light" onclick="switchSector('sector-apps')">📱 অ্যাপস সেক্টর →</button>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>সাম্প্রতিক গল্প ও লেখালেখি</h2>
+        <span class="pill">মোট ৩টি লেখা</span>
+      </div>
+
+      <!-- গল্প ১ -->
+      <article class="story-card">
+        <div class="story-meta">
+          <span class="story-tag">ছোট গল্প • বন্ধুত্ব</span>
+          <span>•</span>
+          <span>পড়তে সময়: ২ মিনিট</span>
+        </div>
+        <h3>বৃষ্টিভেজা বিকেলের সেই পুরোনো চায়ের দোকান</h3>
+        <p class="story-excerpt">
+          হঠাৎ আকাশ কালো করে ঝুম বৃষ্টি নামল। স্কুল ছুটির পর আমরা চার বন্ধু দৌড়ে আশ্রয় নিলাম রাস্তার মোড়ের সেই টিনের চায়ের দোকানে...
+        </p>
+        <div class="story-full" id="story-1">
+          <p>
+            হঠাৎ আকাশ কালো করে ঝুম বৃষ্টি নামল। স্কুল ছুটির পর আমরা চার বন্ধু দৌড়ে আশ্রয় নিলাম রাস্তার মোড়ের সেই টিনের চায়ের দোকানে। ভিজে কাপড়ে কাঁপতে কাঁপতে গরম চায়ের কাপে চুমুক দিতেই যেন সব ক্লান্তি উধাও হয়ে গেল।
+          </p>
+          <p>
+            সেদিন আড্ডায় ছিল ভবিষ্যতের হাজারো স্বপ্ন, হাসির খোরাক আর একে অপরকে নিয়ে খুনসুটি। সময় যে কীভাবে চলে গিয়েছিল তা কেউ টেরই পাইনি। আজও বৃষ্টি নামলে সেই বিকেলটার কথা মনে পড়ে যায়।
+          </p>
+        </div>
+        <button type="button" class="read-more-btn" onclick="toggleStory('story-1', this)">পুরোটা পড়ুন</button>
+  </article>
+  
